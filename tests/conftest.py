@@ -5,7 +5,8 @@ from datetime import datetime
 import pytest
 
 from harness.sandbox import IMAGE
-from harness.server import ROOT, Server, gpu_info, load_models, on_ac_power
+from harness.profiles import ROOT, load_models
+from harness.server import Server, gpu_info, on_ac_power
 
 MODELS = load_models()
 RESULTS = []
@@ -60,7 +61,7 @@ class Run:
 def run(request, tmp_path_factory):
     """Only one model is loaded at a time; two would not fit in 4 GB of VRAM."""
     name = request.param
-    with Server(name, MODELS[name], tmp_path_factory.mktemp("server") / f"{name}.log") as server:
+    with Server(name, tmp_path_factory.mktemp("server") / f"{name}.log") as server:
         current = Run(server, request.config.getoption("--attempts"))
         current.result["on_ac_power"] = on_ac_power()
         current.result.update(gpu_info())

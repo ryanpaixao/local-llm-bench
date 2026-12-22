@@ -4,7 +4,7 @@ import re
 import secrets
 import subprocess
 
-from harness.server import ROOT
+from harness.profiles import ROOT
 
 IMAGE = (ROOT / "container-image.txt").read_text().strip()
 

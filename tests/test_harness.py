@@ -1,6 +1,9 @@
 """Check the harness itself. No GPU or model needed: pytest -m "not gpu"."""
+import json
+
 import pytest
 
+from harness.profiles import load_models, server_args
 from harness.sandbox import extract_code, run_checks
 from harness.tasks import TASKS
 
@@ -43,3 +46,14 @@ def test_sandbox_ignores_printed_output():
 ])
 def test_extract_code(text, expected):
     assert extract_code(text, "f") == expected
+
+
+@pytest.mark.parametrize("name", load_models())
+def test_profile_becomes_server_args(name):
+    config = load_models()[name]
+    args = server_args(config)
+    assert all(isinstance(a, str) for a in args)
+    assert args[args.index("--temp") + 1] == str(config["sampling"]["temperature"])
+    thinking = json.loads(args[args.index("--chat-template-kwargs") + 1])
+    assert thinking["enable_thinking"] is config["thinking"]
+    assert thinking.get("reasoning_effort") == config.get("effort")

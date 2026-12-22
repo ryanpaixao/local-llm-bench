@@ -4,24 +4,19 @@ import os
 import socket
 import subprocess
 import time
-import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from harness.profiles import ROOT, load_models, template_options
+
 CONTAINER = "local-deepseek"  # the name scripts/serve.sh uses
 
 
-def load_models():
-    with open(ROOT / "models.toml", "rb") as f:
-        return tomllib.load(f)
-
-
 class Server:
-    def __init__(self, name, config, log_path):
+    def __init__(self, name, log_path):
         self.name = name
-        self.config = config
+        self.config = load_models()[name]
         self.log_path = Path(log_path)
         self.process = None
 
@@ -34,17 +29,12 @@ class Server:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
         self.url = f"http://127.0.0.1:{port}"
-        env = os.environ | {
-            "MODEL": self.config["file"],
-            "CHAT_TEMPLATE": self.config["template"],
-            "CTX": str(self.config["ctx"]),
-            "NGL": str(self.config["gpu_layers"]),
-            "PORT": str(port),
-        }
+        # Only PORT may come from here: the profile must decide everything else.
+        env = {k: v for k, v in os.environ.items() if k not in ("MODEL", "CHAT_TEMPLATE", "CTX", "NGL")}
+        env["PORT"] = str(port)
         with open(self.log_path, "w") as log:
             self.process = subprocess.Popen(
-                [ROOT / "scripts" / "serve.sh", "--threads", str(self.config["threads"]),
-                 *self.config.get("server_args", [])], env=env,
+                [ROOT / "scripts" / "serve.sh", self.name], env=env,
                 stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
             )
         try:
@@ -98,7 +88,7 @@ class Server:
             "seed": seed,
             "max_tokens": self.config["max_tokens"],
             "cache_prompt": False,
-            "chat_template_kwargs": {"enable_thinking": self.config["thinking"]},
+            "chat_template_kwargs": template_options(self.config),
         })
         choice = reply["choices"][0]
         return {
