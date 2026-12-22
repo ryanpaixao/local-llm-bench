@@ -1,0 +1,31 @@
+# Models the harness can test. Entries with default = true run when no --model is given.
+#
+#   file        GGUF filename inside models/
+#   template    Jinja filename inside templates/; "" = use the GGUF's own
+#   ctx         context size in tokens
+#   thinking    let the model reason before it answers
+#   max_tokens  output limit per coding task, including any reasoning
+
+["deepseek-coder-1.3b"]
+file = "deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
+template = "deepseek-coder.jinja"
+ctx = 4096
+thinking = false
+max_tokens = 1536
+default = true
+
+["qwen3.5-4b"]
+file = "Qwen3.5-4B-Q4_K_M.gguf"
+template = ""
+ctx = 4096
+thinking = false
+max_tokens = 1536
+default = true
+
+["qwen3.5-4b-thinking"]
+file = "Qwen3.5-4B-Q4_K_M.gguf"
+template = ""
+ctx = 8192
+thinking = true
+max_tokens = 6144
+default = false

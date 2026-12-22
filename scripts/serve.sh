@@ -11,8 +11,6 @@
 #   NGL            layers to put on the GPU (default 99 = all)
 set -euo pipefail
 
-# llama.cpp build b13559 (full-cuda). Changing this can change benchmark results.
-IMAGE="ghcr.io/ggml-org/llama.cpp@sha256:828808e8a90f2430a9b3b238c38beb6828c5ebee5ce2ef0c1250ddf21432f685"
 DEFAULT_MODEL="deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
 
 MODEL="${MODEL:-$DEFAULT_MODEL}"
@@ -32,6 +30,8 @@ fi
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 models_dir="$repo_dir/models"
 templates_dir="$repo_dir/templates"
+# Pinned llama.cpp build b13559 (full-cuda). Changing it can change benchmark results.
+IMAGE="$(<"$repo_dir/container-image.txt")"
 if [[ ! -f "$models_dir/$MODEL" ]]; then
     echo "error: model not found: $models_dir/$MODEL" >&2
     exit 1
