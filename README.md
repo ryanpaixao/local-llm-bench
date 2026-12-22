@@ -4,7 +4,7 @@ Run coding models locally on a laptop GPU with only 4 GB of memory, and test the
 
 A pytest harness asks each model to solve 20 Python tasks, runs every answer in a locked-down container, and measures speed. The best result: a 35-billion-parameter model solved 56 of 60 attempts at 27 tokens per second, on a GPU that can't hold even a 9-billion-parameter one.
 
-![Qwen benchmark results]('docs/images/qwen-benchmark-results.png')
+![Qwen benchmark results](docs/images/qwen-benchmark-results.png)
 
 ## Why I built this
 
