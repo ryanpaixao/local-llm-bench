@@ -1,3 +1,9 @@
 .venv/*
 
 .env
+
+# Offloaded model weights written by the offloading scripts (can be several GB)
+offload/
+
+# Python cache
+__pycache__/
