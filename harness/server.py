@@ -38,12 +38,12 @@ class Server:
             "MODEL": self.config["file"],
             "CHAT_TEMPLATE": self.config["template"],
             "CTX": str(self.config["ctx"]),
-            "NGL": "99",
+            "NGL": str(self.config["gpu_layers"]),
             "PORT": str(port),
         }
         with open(self.log_path, "w") as log:
             self.process = subprocess.Popen(
-                [ROOT / "scripts" / "serve.sh"], env=env,
+                [ROOT / "scripts" / "serve.sh", "--threads", str(self.config["threads"])], env=env,
                 stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
             )
         try:
