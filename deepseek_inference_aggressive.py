@@ -1,3 +1,14 @@
+"""
+Fit deepseek-coder-6.7b-instruct on a 4 GB GPU with a hand-written device map.
+
+Loads the model with 4-bit quantization and places only the embeddings and
+the first 4 transformer layers on the GPU. The other 28 layers, the final
+norm and the output head go to the CPU, with weights offloaded to ./offload.
+
+Note: bitsandbytes keeps only GPU layers in 4-bit, so the CPU layers likely
+load unquantized.
+"""
+
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 import torch
 from huggingface_hub import login

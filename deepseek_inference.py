@@ -1,3 +1,11 @@
+"""
+Baseline: run deepseek-coder-1.3b-instruct on a 4 GB GPU.
+
+Loads the model in 4-bit NF4 quantization and lets Transformers place it
+automatically (device_map="auto"), then prints the model's answer to a
+single hard-coded prompt.
+"""
+
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 import torch
 from huggingface_hub import login

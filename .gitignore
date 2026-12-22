@@ -2,6 +2,9 @@
 
 .env
 
+# Offloaded model weights written by the offloading scripts (can be several GB)
+offload/
+
 # Model weights are large; keep only the folder
 models/*
 !models/.gitkeep
