@@ -14,7 +14,7 @@
 #   NGL            layers to put on the GPU (default 99 = all)
 set -euo pipefail
 
-DEFAULT_MODEL="deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
+DEFAULT_MODEL="Qwen3.5-4B-Q4_K_M.gguf"
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
