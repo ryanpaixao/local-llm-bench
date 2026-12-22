@@ -1,0 +1,8 @@
+# Versions are not pinned yet. To record the exact versions that worked,
+# run `pip freeze > requirements.txt` inside a working .venv.
+torch
+transformers
+accelerate
+bitsandbytes
+python-dotenv
+huggingface_hub
