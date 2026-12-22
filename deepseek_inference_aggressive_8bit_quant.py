@@ -1,3 +1,10 @@
+"""
+Fit deepseek-coder-6.7b-instruct on a 4 GB GPU with 8-bit quantization.
+
+Caps GPU memory at 3 GB and lets Transformers offload the rest of the model
+to the CPU (fp32), with weights written to ./offload.
+"""
+
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 

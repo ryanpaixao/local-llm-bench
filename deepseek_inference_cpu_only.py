@@ -1,3 +1,10 @@
+"""
+Run deepseek-coder-6.7b-instruct on the CPU only, with no GPU.
+
+Loads the full model into system RAM (about 16 GB needed). Slow, but it
+shows the baseline the GPU strategies are trying to beat.
+"""
+
 from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 import torch
 from huggingface_hub import login
