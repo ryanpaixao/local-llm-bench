@@ -5,5 +5,11 @@
 # Offloaded model weights written by the offloading scripts (can be several GB)
 offload/
 
-# Python cache
+# Model weights are large; keep only the folder
+models/*
+!models/.gitkeep
+
+# Test harness
+results/
 __pycache__/
+.pytest_cache/

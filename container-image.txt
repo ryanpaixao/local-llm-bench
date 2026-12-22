@@ -1,0 +1,1 @@
+ghcr.io/ggml-org/llama.cpp@sha256:828808e8a90f2430a9b3b238c38beb6828c5ebee5ce2ef0c1250ddf21432f685
