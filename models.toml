@@ -5,12 +5,15 @@
 #   ctx         context size in tokens
 #   thinking    let the model reason before it answers
 #   max_tokens  output limit per coding task, including any reasoning
+#   sampling    llama-server sampling options for coding tasks. At temperature 0 a model gives
+#               the same answer every time, so the harness makes only one attempt per task.
 
 ["deepseek-coder-1.3b"]
 file = "deepseek-coder-1.3b-instruct.Q4_K_M.gguf"
 template = "deepseek-coder.jinja"
 ctx = 4096
 thinking = false
+sampling = { temperature = 0.0 }
 max_tokens = 1536
 default = true
 
@@ -19,6 +22,7 @@ file = "Qwen3.5-4B-Q4_K_M.gguf"
 template = ""
 ctx = 4096
 thinking = false
+sampling = { temperature = 0.0 }
 max_tokens = 1536
 default = true
 
@@ -27,5 +31,7 @@ file = "Qwen3.5-4B-Q4_K_M.gguf"
 template = ""
 ctx = 8192
 thinking = true
+# From the Qwen3.5-4B model card: thinking mode, precise coding tasks
+sampling = { temperature = 0.6, top_p = 0.95, top_k = 20, min_p = 0.0, presence_penalty = 0.0, repeat_penalty = 1.0 }
 max_tokens = 6144
 default = false

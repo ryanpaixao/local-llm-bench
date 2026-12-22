@@ -89,12 +89,12 @@ class Server:
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"{path} returned {e.code}: {e.read().decode(errors='replace')}") from e
 
-    def chat(self, prompt):
-        """Ask one question with fixed settings, so that runs can be compared."""
+    def chat(self, prompt, seed=0):
+        """Ask one question with the model's sampling settings and a fixed seed."""
         reply = self.post("/v1/chat/completions", {
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0,
-            "seed": 0,
+            **self.config["sampling"],
+            "seed": seed,
             "max_tokens": self.config["max_tokens"],
             "cache_prompt": False,
             "chat_template_kwargs": {"enable_thinking": self.config["thinking"]},
@@ -102,6 +102,7 @@ class Server:
         choice = reply["choices"][0]
         return {
             "text": choice["message"].get("content") or "",
+            "reasoning": choice["message"].get("reasoning_content") or "",
             "finish_reason": choice["finish_reason"],
             "tokens": reply["timings"]["predicted_n"],
         }
