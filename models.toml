@@ -5,6 +5,7 @@
 #   ctx         context size in tokens
 #   gpu_layers  layers to put on the GPU; the rest run on the CPU (99 = all)
 #   threads     CPU threads, which matter when some layers run on the CPU
+#   server_args optional extra llama-server arguments
 #   thinking    let the model reason before it answers
 #   max_tokens  output limit per coding task, including any reasoning
 #   sampling    llama-server sampling options for coding tasks. At temperature 0 a model gives
@@ -52,6 +53,21 @@ template = ""
 ctx = 4096
 gpu_layers = 18
 threads = 6
+thinking = false
+sampling = { temperature = 0.0 }
+max_tokens = 1536
+default = false
+
+# A mixture-of-experts model: about 3B of its 35B parameters are used per token. The expert
+# weights stay in RAM (about 20 GB) and the rest goes on the GPU. The second GGUF part is a
+# lookup table that llama.cpp reads from disk as needed.
+["qwen4-35b-a3b"]
+file = "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+template = ""
+ctx = 4096
+gpu_layers = 99
+threads = 6
+server_args = ["--n-cpu-moe", "99"]
 thinking = false
 sampling = { temperature = 0.0 }
 max_tokens = 1536

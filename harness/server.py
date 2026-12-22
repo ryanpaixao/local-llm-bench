@@ -43,7 +43,8 @@ class Server:
         }
         with open(self.log_path, "w") as log:
             self.process = subprocess.Popen(
-                [ROOT / "scripts" / "serve.sh", "--threads", str(self.config["threads"])], env=env,
+                [ROOT / "scripts" / "serve.sh", "--threads", str(self.config["threads"]),
+                 *self.config.get("server_args", [])], env=env,
                 stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
             )
         try:
